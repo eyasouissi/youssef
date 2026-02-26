@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traitement d'image — Photographie Numérique</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="follower"></div>
+  <div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div><div class="blob blob-4"></div></div>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Photo<span>Numérique</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="historique.html">Historique</a></li>
+      <li><a href="capteur.html">Capteur & Image</a></li>
+      <li><a href="traitement.html" class="active">Traitement</a></li>
+      <li><a href="metadonnees.html">Métadonnées EXIF</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-header">
+    <span class="eyebrow">Chapitre 03</span>
+    <h1>Traitement<br>d'image</h1>
+  </div>
+
+  <main>
+
+    <!-- INTRO -->
+    <section>
+      <h2>Qu'est-ce que le traitement d'image ?</h2>
+      <p>
+        Le traitement d'image numérique consiste à appliquer des algorithmes mathématiques 
+        sur les valeurs des pixels d'une image pour la modifier, l'analyser ou la compresser. 
+        C'est un domaine fondamental en informatique, en photographie et en vision par ordinateur.
+      </p>
+      <div class="highlight-box">
+        <p>
+          Dès qu'une photo est prise, votre appareil effectue automatiquement des dizaines d'opérations 
+          de traitement : correction de la balance des blancs, réduction du bruit, netteté, compression JPEG…
+        </p>
+      </div>
+      <a href="https://fr.wikipedia.org/wiki/Traitement_d%27images" target="_blank" class="img-link-block">
+        <div class="img-block">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Bikesgray.jpg/1280px-Bikesgray.jpg" 
+               alt="Exemple de traitement d'image numérique" />
+          <p class="img-caption">Exemple de niveaux de gris appliqués à une image numérique. ↗ En savoir plus sur Wikipédia — Source : Wikimedia Commons</p>
+        </div>
+      </a>
+    </section>
+
+    <!-- FORMATS -->
+    <section>
+      <h2>Formats de fichiers d'image</h2>
+      <p>
+        Les formats d'image définissent comment les données des pixels sont stockées sur le disque. 
+        Certains sont avec perte (compression destructive), d'autres sans perte.
+      </p>
+
+      <div class="table-wrap"><table>
+        <thead>
+          <tr>
+            <th>Format</th>
+            <th>Type</th>
+            <th>Compression</th>
+            <th>Usage principal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>JPEG / JPG</td>
+            <td>Raster</td>
+            <td>Avec perte</td>
+            <td>Photos web et partage</td>
+          </tr>
+          <tr>
+            <td>PNG</td>
+            <td>Raster</td>
+            <td>Sans perte</td>
+            <td>Images avec transparence</td>
+          </tr>
+          <tr>
+            <td>RAW</td>
+            <td>Raster</td>
+            <td>Aucune / minimale</td>
+            <td>Photographie professionnelle</td>
+          </tr>
+          <tr>
+            <td>TIFF</td>
+            <td>Raster</td>
+            <td>Sans perte</td>
+            <td>Impression, archivage</td>
+          </tr>
+          <tr>
+            <td>WebP</td>
+            <td>Raster</td>
+            <td>Avec ou sans perte</td>
+            <td>Images web optimisées</td>
+          </tr>
+          <tr>
+            <td>SVG</td>
+            <td>Vectoriel</td>
+            <td>Sans perte</td>
+            <td>Logos, icônes, graphiques</td>
+          </tr>
+        </tbody>
+      </table></div>
+      <span class="source-tag">Source : pixees.fr / wikipedia.org</span>
+    </section>
+
+    <!-- COMPRESSION JPEG -->
+    <section>
+      <h2>La compression JPEG</h2>
+      <p>
+        Le format JPEG (Joint Photographic Experts Group) utilise une compression avec perte 
+        basée sur la transformée en cosinus discrète (DCT). L'image est découpée en blocs de 8×8 pixels, 
+        et les fréquences spatiales les moins perceptibles par l'œil humain sont supprimées.
+      </p>
+      <ol class="styled-ol">
+        <li>Conversion de l'espace colorimétrique RGB → YCbCr</li>
+        <li>Sous-échantillonnage des canaux de chrominance (Cb, Cr)</li>
+        <li>Découpage en blocs de 8×8 pixels</li>
+        <li>Application de la transformée en cosinus discrète (DCT)</li>
+        <li>Quantification des coefficients (réduction de précision)</li>
+        <li>Encodage entropique (Huffman ou arithmétique)</li>
+      </ol>
+      <span class="source-tag">Source : pixees.fr</span>
+    </section>
+
+    <!-- OPÉRATIONS DE TRAITEMENT -->
+    <section>
+      <h2>Principales opérations de traitement</h2>
+      <ul class="styled-ul">
+        <li><strong>Recadrage</strong> — sélection d'une zone de l'image</li>
+        <li><strong>Redimensionnement</strong> — modification de la résolution</li>
+        <li><strong>Balance des blancs</strong> — correction de la couleur ambiante</li>
+        <li><strong>Exposition / Luminosité</strong> — ajustement des niveaux de lumière</li>
+        <li><strong>Contraste</strong> — écart entre zones claires et sombres</li>
+        <li><strong>Netteté (accentuation)</strong> — filtre passe-haut, masque flou</li>
+        <li><strong>Réduction du bruit</strong> — atténuation du grain numérique</li>
+        <li><strong>Filtres artistiques</strong> — sépia, noir & blanc, HDR…</li>
+        <li><strong>Retouche / clonage</strong> — suppression d'éléments indésirables</li>
+      </ul>
+    </section>
+
+    <!-- FILTRES / ALGORITHMES -->
+    <section>
+      <h2>Les filtres matriciels (convolutions)</h2>
+      <p>
+        De nombreux filtres d'image sont réalisés par convolution : on applique une matrice (noyau) 
+        sur chaque pixel et ses voisins. Cela permet de détecter les contours, flouter ou accentuer une image.
+      </p>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">🔲</div>
+          <h3>Flou gaussien</h3>
+          <p>Moyenne pondérée des pixels voisins selon une distribution gaussienne. Utilisé pour adoucir les images ou réduire le bruit.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔍</div>
+          <h3>Détection de contours</h3>
+          <p>Algorithmes de Sobel, Canny ou Laplacien détectent les variations brusques d'intensité (bords des objets).</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">✨</div>
+          <h3>Accentuation</h3>
+          <p>Masque flou (Unsharp Mask) : on soustrait une version floutée à l'originale pour faire ressortir les détails fins.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎨</div>
+          <h3>Égalisation d'histogramme</h3>
+          <p>Redistribution des niveaux de luminosité pour améliorer le contraste global d'une image sous-exposée ou sur-exposée.</p>
+        </div>
+      </div>
+      <span class="source-tag">Source : pixees.fr</span>
+    </section>
+
+    <!-- VIDEO -->
+    <section>
+      <h2>Vidéo : La compression d'image expliquée</h2>
+      <div class="video-wrapper">
+        <iframe 
+          src="https://www.youtube.com/embed/Q2aEzeMDHMA" 
+          title="Comment fonctionne la compression JPEG"
+          frameborder="0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+          allowfullscreen>
+        </iframe>
+      </div>
+      <span class="source-tag">Source : YouTube</span>
+    </section>
+
+    <!-- NAVIGATION -->
+    <section>
+      <h2>Continuer la lecture</h2>
+      <ul class="styled-ul">
+        <li><a class="inline-link" href="capteur.html">← Chapitre 02 : Capteur & Image</a></li>
+        <li><a class="inline-link" href="metadonnees.html">Chapitre 04 : Métadonnées EXIF →</a></li>
+        <li><a class="inline-link" href="https://pixees.fr/informatiquelycee/n_site/snt_photo.html" target="_blank">Ressource officielle : pixees.fr →</a></li>
+        <li><a class="inline-link" href="https://fr.wikipedia.org/wiki/Traitement_d%27images" target="_blank">Traitement d'images — Wikipédia →</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>© 2025 — SOUISSI YOUSSEF — SNT</span>
+    <span>Page 3/4 — Traitement d'image</span>
+  </footer>
+
+<script>
+const cursor=document.getElementById("cursor"),follower=document.getElementById("follower");let mx=0,my=0,fx=0,fy=0;document.addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY});function animateCursor(){cursor.style.left=mx-6+"px";cursor.style.top=my-6+"px";fx+=(mx-fx)*.12;fy+=(my-fy)*.12;follower.style.left=fx-18+"px";follower.style.top=fy-18+"px";requestAnimationFrame(animateCursor)}animateCursor();document.querySelectorAll("a,button").forEach(el=>{el.addEventListener("mouseenter",()=>{cursor.style.transform="scale(2.5)";follower.style.transform="scale(1.5)"});el.addEventListener("mouseleave",()=>{cursor.style.transform="scale(1)";follower.style.transform="scale(1)"})});const obs=new IntersectionObserver(entries=>entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add("visible"),i*80)}),{threshold:.1});document.querySelectorAll("section").forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>

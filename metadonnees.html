@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Métadonnées EXIF — Photographie Numérique</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="follower"></div>
+  <div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div><div class="blob blob-4"></div></div>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Photo<span>Numérique</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="historique.html">Historique</a></li>
+      <li><a href="capteur.html">Capteur & Image</a></li>
+      <li><a href="traitement.html">Traitement</a></li>
+      <li><a href="metadonnees.html" class="active">Métadonnées EXIF</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-header">
+    <span class="eyebrow">Chapitre 04</span>
+    <h1>Métadonnées<br><em>EXIF</em></h1>
+  </div>
+
+  <main>
+
+    <!-- INTRO -->
+    <section>
+      <h2>Qu'est-ce que EXIF ?</h2>
+      <p>
+        EXIF signifie <strong>Exchangeable Image File Format</strong>. Ce sont des métadonnées 
+        — c'est-à-dire des données sur les données — intégrées directement dans les fichiers image 
+        (JPEG, TIFF, RAW…) au moment de la prise de vue.
+      </p>
+      <p>
+        Ces informations sont invisibles à l'œil nu dans la photo, mais accessibles via des logiciels 
+        spécialisés ou des services en ligne. Elles constituent une véritable "carte d'identité" de chaque cliché.
+      </p>
+      <div class="highlight-box">
+        <p>
+          Chaque photo que vous prenez avec votre smartphone contient des métadonnées EXIF incluant 
+          potentiellement vos coordonnées GPS précises — une donnée sensible à connaître avant de partager vos images en ligne.
+        </p>
+      </div>
+
+      <a href="https://fr.wikipedia.org/wiki/Exchangeable_image_file_format" target="_blank" class="img-link-block">
+        <div class="img-block">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/EXIF_make.jpg/1280px-EXIF_make.jpg" 
+               alt="Exemple de métadonnées EXIF dans un logiciel" />
+          <p class="img-caption">Aperçu de métadonnées EXIF dans un logiciel de visualisation. ↗ En savoir plus sur Wikipédia — Source : Wikimedia Commons</p>
+        </div>
+      </a>
+    </section>
+
+    <!-- DEMO EXIF -->
+    <section>
+      <h2>Exemple de données EXIF réelles</h2>
+      <p>
+        Voici à quoi ressemblent les métadonnées EXIF d'une photo prise avec un appareil reflex numérique :
+      </p>
+      <div class="exif-demo">
+        <div class="exif-header">📷 EXIF Data — IMG_4821.JPG</div>
+        <div class="exif-row"><span class="exif-key">Fabricant</span><span class="exif-val">Canon</span></div>
+        <div class="exif-row"><span class="exif-key">Modèle</span><span class="exif-val">Canon EOS 90D</span></div>
+        <div class="exif-row"><span class="exif-key">Date et heure</span><span class="exif-val">2024:11:14 15:32:07</span></div>
+        <div class="exif-row"><span class="exif-key">Largeur image</span><span class="exif-val">6960 px</span></div>
+        <div class="exif-row"><span class="exif-key">Hauteur image</span><span class="exif-val">4640 px</span></div>
+        <div class="exif-row"><span class="exif-key">Résolution</span><span class="exif-val">72 dpi</span></div>
+        <div class="exif-row"><span class="exif-key">Vitesse d'obturation</span><span class="exif-val">1/500 s</span></div>
+        <div class="exif-row"><span class="exif-key">Ouverture</span><span class="exif-val">f/4.0</span></div>
+        <div class="exif-row"><span class="exif-key">Sensibilité ISO</span><span class="exif-val">ISO 400</span></div>
+        <div class="exif-row"><span class="exif-key">Distance focale</span><span class="exif-val">50 mm</span></div>
+        <div class="exif-row"><span class="exif-key">Flash</span><span class="exif-val">Non utilisé</span></div>
+        <div class="exif-row"><span class="exif-key">Balance des blancs</span><span class="exif-val">Automatique</span></div>
+        <div class="exif-row"><span class="exif-key">Latitude GPS</span><span class="exif-val">48° 51' 30.24" N</span></div>
+        <div class="exif-row"><span class="exif-key">Longitude GPS</span><span class="exif-val">2° 17' 40.20" E</span></div>
+        <div class="exif-row"><span class="exif-key">Logiciel</span><span class="exif-val">Adobe Lightroom 6.0</span></div>
+      </div>
+      <span class="source-tag">Source : pixees.fr (exemple illustratif)</span>
+    </section>
+
+    <!-- TABLE DES CHAMPS EXIF -->
+    <section>
+      <h2>Les principales balises EXIF</h2>
+      <div class="table-wrap"><table>
+        <thead>
+          <tr>
+            <th>Catégorie</th>
+            <th>Balise EXIF</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Appareil</td>
+            <td>Make / Model</td>
+            <td>Marque et modèle de l'appareil photo</td>
+          </tr>
+          <tr>
+            <td>Appareil</td>
+            <td>Software</td>
+            <td>Logiciel utilisé pour le traitement</td>
+          </tr>
+          <tr>
+            <td>Date</td>
+            <td>DateTime</td>
+            <td>Date et heure de la prise de vue</td>
+          </tr>
+          <tr>
+            <td>Exposition</td>
+            <td>ExposureTime</td>
+            <td>Durée d'exposition (vitesse d'obturation)</td>
+          </tr>
+          <tr>
+            <td>Exposition</td>
+            <td>FNumber</td>
+            <td>Ouverture du diaphragme (f-stop)</td>
+          </tr>
+          <tr>
+            <td>Exposition</td>
+            <td>ISOSpeedRatings</td>
+            <td>Sensibilité ISO</td>
+          </tr>
+          <tr>
+            <td>Objectif</td>
+            <td>FocalLength</td>
+            <td>Distance focale en millimètres</td>
+          </tr>
+          <tr>
+            <td>GPS</td>
+            <td>GPSLatitude</td>
+            <td>Latitude géographique</td>
+          </tr>
+          <tr>
+            <td>GPS</td>
+            <td>GPSLongitude</td>
+            <td>Longitude géographique</td>
+          </tr>
+          <tr>
+            <td>Image</td>
+            <td>ImageWidth / ImageHeight</td>
+            <td>Dimensions en pixels</td>
+          </tr>
+        </tbody>
+      </table></div>
+      <span class="source-tag">Source : pixees.fr / wikipedia.org</span>
+    </section>
+
+    <!-- ENJEUX CONFIDENTIALITÉ -->
+    <section>
+      <h2>Enjeux de confidentialité</h2>
+      <p>
+        Les métadonnées EXIF soulèvent d'importantes questions de vie privée. 
+        Lorsqu'une photo est partagée sur internet sans suppression des EXIF, 
+        n'importe qui peut potentiellement connaître votre localisation précise.
+      </p>
+      <ol class="styled-ol">
+        <li>Partager une photo de chez soi peut révéler son adresse domicile via les coordonnées GPS</li>
+        <li>Les journalistes ou activistes peuvent être localisés via leurs photos publiées</li>
+        <li>La date et l'heure permettent de reconstituer des emplois du temps</li>
+        <li>Le modèle d'appareil peut révéler des informations sur l'auteur</li>
+        <li>Des plateformes comme Facebook et Instagram suppriment automatiquement les EXIF avant publication</li>
+      </ol>
+
+      <div class="highlight-box">
+        <p>
+          Pour supprimer les métadonnées EXIF de vos photos, vous pouvez utiliser des outils comme 
+          ExifTool (ligne de commande), les propriétés du fichier sous Windows, ou des services en ligne dédiés.
+        </p>
+      </div>
+    </section>
+
+    <!-- LISTE DES AVANTAGES -->
+    <section>
+      <h2>Utilités des métadonnées EXIF</h2>
+      <ul class="styled-ul">
+        <li>Organisation automatique des photos par date et lieu</li>
+        <li>Aide à l'apprentissage : analyser ses réglages après coup</li>
+        <li>Géolocalisation des souvenirs sur une carte</li>
+        <li>Attribution et droits d'auteur (nom du photographe)</li>
+        <li>Interopérabilité entre logiciels photo (Lightroom, Capture One…)</li>
+        <li>Calibration et correction automatique selon l'objectif utilisé</li>
+      </ul>
+    </section>
+
+    <!-- VIDEO -->
+    <section>
+      <h2>Vidéo : Comprendre les métadonnées EXIF</h2>
+      <div class="video-wrapper">
+        <iframe 
+          src="https://www.youtube.com/embed/0tFKGwCGbE8" 
+          title="Les métadonnées EXIF expliquées"
+          frameborder="0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+          allowfullscreen>
+        </iframe>
+      </div>
+      <span class="source-tag">Source : YouTube</span>
+    </section>
+
+    <!-- NAVIGATION -->
+    <section>
+      <h2>Navigation & Sources</h2>
+      <ul class="styled-ul">
+        <li><a class="inline-link" href="traitement.html">← Chapitre 03 : Traitement d'image</a></li>
+        <li><a class="inline-link" href="index.html">← Retour à l'accueil</a></li>
+        <li><a class="inline-link" href="https://pixees.fr/informatiquelycee/n_site/snt_photo.html" target="_blank">Cours SNT — pixees.fr →</a></li>
+        <li><a class="inline-link" href="https://fr.wikipedia.org/wiki/Exchangeable_image_file_format" target="_blank">Métadonnées EXIF — Wikipédia →</a></li>
+        <li><a class="inline-link" href="https://exifinfo.org/" target="_blank">Vérifier les EXIF d'une image en ligne — exifinfo.org →</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>© 2025 — SOUISSI YOUSSEF — SNT</span>
+    <span>Page 4/4 — Métadonnées EXIF</span>
+  </footer>
+
+<script>
+const cursor=document.getElementById("cursor"),follower=document.getElementById("follower");let mx=0,my=0,fx=0,fy=0;document.addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY});function animateCursor(){cursor.style.left=mx-6+"px";cursor.style.top=my-6+"px";fx+=(mx-fx)*.12;fy+=(my-fy)*.12;follower.style.left=fx-18+"px";follower.style.top=fy-18+"px";requestAnimationFrame(animateCursor)}animateCursor();document.querySelectorAll("a,button").forEach(el=>{el.addEventListener("mouseenter",()=>{cursor.style.transform="scale(2.5)";follower.style.transform="scale(1.5)"});el.addEventListener("mouseleave",()=>{cursor.style.transform="scale(1)";follower.style.transform="scale(1)"})});const obs=new IntersectionObserver(entries=>entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add("visible"),i*80)}),{threshold:.1});document.querySelectorAll("section").forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>

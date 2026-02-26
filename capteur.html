@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capteur & Image — Photographie Numérique</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="follower"></div>
+  <div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div><div class="blob blob-4"></div></div>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Photo<span>Numérique</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="historique.html">Historique</a></li>
+      <li><a href="capteur.html" class="active">Capteur & Image</a></li>
+      <li><a href="traitement.html">Traitement</a></li>
+      <li><a href="metadonnees.html">Métadonnées EXIF</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-header">
+    <span class="eyebrow">Chapitre 02</span>
+    <h1>Les Images &<br>Le Capteur Photo</h1>
+  </div>
+
+  <main>
+
+    <!-- INTRO -->
+    <section>
+      <h2>Qu'est-ce qu'une image numérique ?</h2>
+      <p>
+        Une image numérique est une représentation discrète d'une image sous forme de tableau de pixels 
+        (picture elements). Chaque pixel possède une valeur de couleur, généralement codée sur 3 canaux : 
+        Rouge (R), Vert (G) et Bleu (B), chacun sur 8 bits (256 niveaux), soit 16,7 millions de couleurs possibles.
+      </p>
+      <div class="highlight-box">
+        <p>
+          Un pixel est le plus petit élément d'une image numérique. Pour une image de 12 mégapixels, 
+          cela représente 12 000 000 pixels, chacun codé sur 24 bits (3 × 8 bits).
+        </p>
+      </div>
+
+      <a href="https://fr.wikipedia.org/wiki/Capteur_photographique" target="_blank" class="img-link-block">
+        <div class="img-block">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/CCD_in_camera.jpg/1280px-CCD_in_camera.jpg" 
+               alt="Capteur CCD dans un appareil photo reflex" />
+          <p class="img-caption">Capteur CCD dans un appareil photo numérique reflex. ↗ En savoir plus — Source : Wikimedia Commons</p>
+        </div>
+      </a>
+    </section>
+
+    <!-- PIXELS ET RÉSOLUTION -->
+    <section>
+      <h2>Pixels et résolution</h2>
+      <p>
+        La résolution d'une image désigne le nombre de pixels par unité de longueur. 
+        Elle s'exprime souvent en ppp (pixels par pouce, ou DPI en anglais). 
+        Plus la résolution est élevée, plus l'image est détaillée.
+      </p>
+
+      <div class="table-wrap"><table>
+        <thead>
+          <tr>
+            <th>Résolution</th>
+            <th>Dimensions typiques</th>
+            <th>Usage courant</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>72 dpi</td>
+            <td>800 × 600 px</td>
+            <td>Affichage écran, web</td>
+          </tr>
+          <tr>
+            <td>150 dpi</td>
+            <td>1500 × 1000 px</td>
+            <td>Impression qualité standard</td>
+          </tr>
+          <tr>
+            <td>300 dpi</td>
+            <td>3000 × 2000 px</td>
+            <td>Impression professionnelle</td>
+          </tr>
+          <tr>
+            <td>600 dpi</td>
+            <td>6000 × 4000 px</td>
+            <td>Numérisation haute qualité</td>
+          </tr>
+        </tbody>
+      </table></div>
+      <span class="source-tag">Source : pixees.fr</span>
+    </section>
+
+    <!-- TYPES DE CAPTEURS -->
+    <section>
+      <h2>Les deux grands types de capteurs</h2>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3>Capteur CCD</h3>
+          <p>
+            <strong>Charge-Coupled Device</strong> — Inventé en 1969, le CCD convertit la lumière 
+            en charges électriques transférées et lues en séquence. Produit des images de haute qualité 
+            avec peu de bruit électronique. Consomme plus d'énergie.
+          </p>
+          <span class="source-tag">Source : pixees.fr</span>
+        </div>
+        <div class="card">
+          <div class="card-icon">💡</div>
+          <h3>Capteur CMOS</h3>
+          <p>
+            <strong>Complementary Metal-Oxide-Semiconductor</strong> — Chaque pixel traite 
+            lui-même son signal. Plus économique en énergie, plus rapide, moins cher à produire. 
+            Standard dans les smartphones et appareils modernes.
+          </p>
+          <span class="source-tag">Source : pixees.fr</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTES -->
+    <section>
+      <h2>Fonctionnement d'un capteur</h2>
+      <p>Voici les étapes de la capture d'une image :</p>
+      <ol class="styled-ol">
+        <li>La lumière traverse l'objectif (lentilles) et le diaphragme</li>
+        <li>Un filtre anti-aliasing atténue certaines fréquences spatiales</li>
+        <li>Le filtre de Bayer (mosaïque RVB) sépare les couleurs sur chaque photosite</li>
+        <li>Chaque photosite convertit les photons en charges électriques</li>
+        <li>Les charges sont converties en tensions (signal analogique)</li>
+        <li>Un convertisseur analogique-numérique (ADC) transforme le signal en valeurs numériques</li>
+        <li>Un processeur d'image (DSP) effectue la dématriçage et les corrections</li>
+        <li>L'image est stockée au format JPEG, RAW ou autre</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Facteurs influençant la qualité d'image</h2>
+      <ul class="styled-ul">
+        <li>Nombre de mégapixels (résolution spatiale)</li>
+        <li>Taille physique du capteur (plein format, APS-C, micro 4/3…)</li>
+        <li>Plage dynamique (écart entre zones sombres et claires)</li>
+        <li>Sensibilité ISO (amplification du signal, génère du bruit)</li>
+        <li>Vitesse d'obturation (gestion du flou de mouvement)</li>
+        <li>Ouverture du diaphragme (f/1.8, f/8…)</li>
+        <li>Qualité des lentilles de l'objectif</li>
+      </ul>
+      <span class="source-tag">Source : pixees.fr / wikipedia.org</span>
+    </section>
+
+    <!-- TABLE COULEURS -->
+    <section>
+      <h2>Codage des couleurs RVB</h2>
+      <p>
+        Chaque pixel est codé avec trois valeurs entre 0 et 255, correspondant aux canaux Rouge, Vert et Bleu.
+        Leur combinaison permet d'obtenir n'importe quelle couleur visible.
+      </p>
+      <div class="table-wrap"><table>
+        <thead>
+          <tr>
+            <th>Couleur</th>
+            <th>Rouge (R)</th>
+            <th>Vert (V)</th>
+            <th>Bleu (B)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Blanc</td><td>255</td><td>255</td><td>255</td></tr>
+          <tr><td>Noir</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>Rouge</td><td>255</td><td>0</td><td>0</td></tr>
+          <tr><td>Vert</td><td>0</td><td>255</td><td>0</td></tr>
+          <tr><td>Bleu</td><td>0</td><td>0</td><td>255</td></tr>
+          <tr><td>Jaune</td><td>255</td><td>255</td><td>0</td></tr>
+          <tr><td>Cyan</td><td>0</td><td>255</td><td>255</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- VIDEO -->
+    <section>
+      <h2>Vidéo : Comment fonctionne un capteur photo ?</h2>
+      <div class="video-wrapper">
+        <iframe 
+          src="https://www.youtube.com/embed/MytCfECfqWc" 
+          title="Fonctionnement d'un capteur photo numérique"
+          frameborder="0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+          allowfullscreen>
+        </iframe>
+      </div>
+      <span class="source-tag">Source : YouTube</span>
+    </section>
+
+    <!-- NAVIGATION -->
+    <section>
+      <h2>Continuer la lecture</h2>
+      <ul class="styled-ul">
+        <li><a class="inline-link" href="historique.html">← Chapitre 01 : Historique</a></li>
+        <li><a class="inline-link" href="traitement.html">Chapitre 03 : Traitement d'image →</a></li>
+        <li><a class="inline-link" href="https://pixees.fr/informatiquelycee/n_site/snt_photo.html" target="_blank">Ressource officielle : pixees.fr →</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>© 2025 — SOUISSI YOUSSEF — SNT</span>
+    <span>Page 2/4 — Capteur & Image</span>
+  </footer>
+
+<script>
+const cursor=document.getElementById("cursor"),follower=document.getElementById("follower");let mx=0,my=0,fx=0,fy=0;document.addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY});function animateCursor(){cursor.style.left=mx-6+"px";cursor.style.top=my-6+"px";fx+=(mx-fx)*.12;fy+=(my-fy)*.12;follower.style.left=fx-18+"px";follower.style.top=fy-18+"px";requestAnimationFrame(animateCursor)}animateCursor();document.querySelectorAll("a,button").forEach(el=>{el.addEventListener("mouseenter",()=>{cursor.style.transform="scale(2.5)";follower.style.transform="scale(1.5)"});el.addEventListener("mouseleave",()=>{cursor.style.transform="scale(1)";follower.style.transform="scale(1)"})});const obs=new IntersectionObserver(entries=>entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add("visible"),i*80)}),{threshold:.1});document.querySelectorAll("section").forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
